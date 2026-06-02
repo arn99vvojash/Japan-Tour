@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sakura Trails - Boutique expeditions and guided tours through traditional and modern Japan. Kyoto temples, Tokyo neon, and custom Ryokan retreats.">
+  <title>Sakura Trails | Premium Japan Expeditions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="custom-cursor-follower" id="cursorFollower"></div>
+
+  <!-- Falling Sakura Petals Background Canvas -->
+  <canvas id="sakura-canvas"></canvas>
+
+  <!-- Ambient Glow Effects -->
+  <div class="bg-ambient">
+    <div class="glow-orb-1"></div>
+    <div class="glow-orb-2"></div>
+  </div>
+
+  <!-- HEADER / NAVIGATION -->
+  <header id="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <div class="logo-circle"></div>
+          <div class="logo-inner"></div>
+        </div>
+        <span>Sakura Trails</span>
+      </a>
+      
+      <nav id="navMenu">
+        <ul>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#builder">Itinerary Builder</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#stories">Traveler Stories</a></li>
+          <li><a href="#book">Book Tour</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#book" class="btn btn-secondary">Inquire Now</a>
+        <a href="#builder" class="btn btn-primary btn-gold">Build Itinerary</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content reveal">
+        <span class="jp-subtitle">日本への旅 // THE JOURNEY</span>
+        <h1>Discover Japan's <br><span class="text-gradient-sakura">Lost Seasons</span></h1>
+        <p>Curated boutique expeditions through ancient temples, neon-lit metropolis street paths, and peaceful ryokan hot springs. Witness Japan exactly as it was meant to be seen.</p>
+        <div class="hero-actions">
+          <a href="#builder" class="btn btn-primary">
+            <span>Explore Tour Builder</span>
+            <i data-lucide="compass"></i>
+          </a>
+          <a href="#destinations" class="btn btn-secondary">
+            <i data-lucide="map"></i>
+            <span>View Destinations</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Bento Visuals with Ken Burns & 3D Tilt -->
+      <div class="hero-visual reveal tilt-card-container" style="transition-delay: 0.2s;">
+        <div class="hero-showcase tilt-card" id="heroShowcard">
+          <div class="showcase-item sci-1 image-wrapper">
+            <div class="image-overlay"></div>
+            <img src="kyoto_temple.png" alt="Kyoto Shrine Pagoda">
+            <div class="showcase-label">
+              <span>TRADITION</span>
+              <h3>Kyoto Pagodas</h3>
+            </div>
+          </div>
+          <div class="showcase-item image-wrapper">
+            <div class="image-overlay"></div>
+            <img src="tokyo_neon.png" alt="Tokyo Neon Alleyway">
+            <div class="showcase-label">
+              <span>METROPOLIS</span>
+              <h3>Tokyo Shinjuku</h3>
+            </div>
+          </div>
+          <div class="showcase-item image-wrapper">
+            <div class="image-overlay"></div>
+            <img src="hero_bg.png" alt="Mount Fuji view">
+            <div class="showcase-label">
+              <span>NATURE</span>
+              <h3>Mount Fuji Peak</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Info Cards -->
+        <div class="floating-badge fb-1">
+          <div class="fb-icon fb-icon-gold">
+            <i data-lucide="award" style="width: 14px; height: 14px;"></i>
+          </div>
+          <div>
+            <div style="font-weight: 700; color: var(--text-primary);">Award Winning</div>
+            <div style="font-size: 0.7rem; color: var(--text-muted);">Boutique Agency</div>
+          </div>
+        </div>
+
+        <div class="floating-badge fb-2">
+          <div class="fb-icon fb-icon-sakura">
+            <i data-lucide="flower2" style="width: 14px; height: 14px;"></i>
+          </div>
+          <div>
+            <div style="font-weight: 700; color: var(--text-primary);">Spring 2026</div>
+            <div style="font-size: 0.7rem; color: var(--text-muted);">Sakura season open</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS BENTO GRID SECTION -->
+  <section class="section-padding" id="destinations">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="jp-subtitle">名所 // HIGHLIGHTS</span>
+        <h2>Curated Destinations</h2>
+        <p>We take travelers beyond typical tourist grids to explore the deep contrasts of modern marvels and preserved heritage sites.</p>
+      </div>
+
+      <div class="dest-grid">
+        <!-- Tokyo: Span 2 Width -->
+        <div class="dest-card span-2-w glass-card reveal reveal-clip">
+          <div class="image-wrapper">
+            <div class="image-overlay"></div>
+            <img src="tokyo_neon.png" alt="Tokyo Neon Cityscape">
+          </div>
+          <span class="dest-badge">NEON</span>
+          <div class="dest-info">
+            <h3>Tokyo Lights</h3>
+            <p>High-speed rail travel, capsule modules, and alleyways humming with cybernetic charm.</p>
+          </div>
+        </div>
+
+        <!-- Kyoto: Span 2 Height -->
+        <div class="dest-card span-2-h glass-card reveal reveal-clip" style="transition-delay: 0.15s;">
+          <div class="image-wrapper">
+            <div class="image-overlay"></div>
+            <img src="kyoto_temple.png" alt="Kyoto Zen Garden Pagoda">
+          </div>
+          <span class="dest-badge">ZEN</span>
+          <div class="dest-info">
+            <h3>Kyoto Temples</h3>
+            <p>Cobblestone corridors, traditional geisha quarters, and moss gardens whispering centuries of history.</p>
+          </div>
+        </div>
+
+        <!-- Osaka: Span 1 -->
+        <div class="dest-card glass-card reveal reveal-clip">
+          <div class="image-wrapper">
+            <div class="image-overlay"></div>
+            <img src="osaka_food.png" alt="Osaka Street Food stall">
+          </div>
+          <span class="dest-badge">CULINARY</span>
+          <div class="dest-info">
+            <h3>Osaka Foodie</h3>
+            <p>Late night takoyaki grills, sizzling wagyu skewers, and bright arcade signs.</p>
+          </div>
+        </div>
+
+        <!-- Mount Fuji: Span 2 Width -->
+        <div class="dest-card span-2-w glass-card reveal reveal-clip" style="transition-delay: 0.1s;">
+          <div class="image-wrapper">
+            <div class="image-overlay"></div>
+            <img src="hero_bg.png" alt="Mount Fuji lake view">
+          </div>
+          <span class="dest-badge">HERITAGE</span>
+          <div class="dest-info">
+            <h3>Mount Fuji</h3>
+            <p>Peaceful reflection lakes, thermal ryokan bath houses, and sacred snow peaks rising in the mist.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE TOUR BUILDER -->
+  <section class="section-padding" id="builder">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="jp-subtitle">旅程設計 // TRAVEL PLANNER</span>
+        <h2>Itinerary Builder</h2>
+        <p>Select your favorite travel season and cultural style to preview your customized 7-day tour path instantly.</p>
+      </div>
+
+      <div class="builder-grid reveal">
+        <!-- Interactive Controls -->
+        <div class="builder-controls glass-card">
+          <div class="control-group">
+            <span class="control-label">1. Choose Travel Season</span>
+            <div class="selector-grid">
+              <button class="selector-btn active" data-type="season" data-value="spring">
+                <i data-lucide="flower2"></i>
+                <span>Spring (Sakura)</span>
+              </button>
+              <button class="selector-btn" data-type="season" data-value="summer">
+                <i data-lucide="sun"></i>
+                <span>Summer (Festivals)</span>
+              </button>
+              <button class="selector-btn" data-type="season" data-value="autumn">
+                <i data-lucide="leaf"></i>
+                <span>Autumn (Koyo)</span>
+              </button>
+              <button class="selector-btn" data-type="season" data-value="winter">
+                <i data-lucide="snowflake"></i>
+                <span>Winter (Snow Alps)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">2. Select Cultural Focus</span>
+            <div class="selector-grid">
+              <button class="selector-btn active" data-type="vibe" data-value="tradition">
+                <i data-lucide="scroll"></i>
+                <span>Traditional Zen</span>
+              </button>
+              <button class="selector-btn" data-type="vibe" data-value="neon">
+                <i data-lucide="zap"></i>
+                <span>Modern Neon</span>
+              </button>
+              <button class="selector-btn" data-type="vibe" data-value="foodie">
+                <i data-lucide="utensils-crosskey"></i>
+                <span>Culinary / Street</span>
+              </button>
+              <button class="selector-btn" data-type="vibe" data-value="nature">
+                <i data-lucide="mountain"></i>
+                <span>Nature Alps</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Travel Journal -->
+        <div class="itinerary-journal glass-card">
+          <div class="journal-header">
+            <div class="journal-title-wrap">
+              <span class="journal-title" id="journalTitle">Curated Spring Expedition</span>
+              <span class="journal-meta" id="journalMeta">Traditional focus // 7 Days itinerary</span>
+            </div>
+            <i data-lucide="map-pin" style="color: var(--accent-gold); width: 18px; height: 18px;"></i>
+          </div>
+          
+          <div class="journal-body" id="journalBody">
+            <!-- Dynamically populated in app.js -->
+            <div class="itinerary-step">
+              <div class="step-node">1</div>
+              <div class="step-content">
+                <span class="step-day-title">Day 1: Arrival in Tokyo Haneda</span>
+                <p class="step-desc">Private driver pick-up, luxury check-in, and sunset tea at a viewing lounge overlooking the Tokyo Tower.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOUR PACKAGES & PRICING -->
+  <section class="section-padding" id="packages">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="jp-subtitle">料金プラン // PACKAGES</span>
+        <h2>Curated Expeditions</h2>
+        <p>All-inclusive tours with English-speaking guides, premium heritage transport, and ryokan lodging arrangements.</p>
+      </div>
+
+      <!-- Currency Switcher Toggle -->
+      <div class="pricing-switch-wrap reveal">
+        <span class="pricing-switch-label active" id="currUSD">USD ($)</span>
+        <button class="currency-toggle" id="currencyToggle" aria-label="Toggle currency display">
+          <span></span>
+        </button>
+        <span class="pricing-switch-label" id="currJPY">JPY (¥)</span>
+      </div>
+
+      <!-- Pricing cards -->
+      <div class="packages-grid">
+        <!-- Package 1 -->
+        <div class="package-card glass-card reveal">
+          <div class="package-header">
+            <h3>Cultural Explorer</h3>
+            <p class="package-desc">Traditional temples and highlights of Tokyo and Kyoto.</p>
+            <div class="package-price">
+              <span class="price-currency" id="symbol1">$</span><span id="price1">1,999</span><span class="price-period">/person</span>
+            </div>
+          </div>
+          <ul class="package-features">
+            <li><i data-lucide="check-circle-2"></i> 7 Days Premium Guided Tour</li>
+            <li><i data-lucide="check-circle-2"></i> 4-Star Boutique Hotels</li>
+            <li><i data-lucide="check-circle-2"></i> High-Speed Bullet Rail Tickets</li>
+            <li style="opacity: 0.5; text-decoration: line-through;"><i data-lucide="x-circle" style="color: var(--text-muted);"></i> Michelin Star Dinners</li>
+            <li style="opacity: 0.5; text-decoration: line-through;"><i data-lucide="x-circle" style="color: var(--text-muted);"></i> Luxury Onsen Retreat</li>
+          </ul>
+          <a href="#book" class="btn btn-secondary" onclick="selectPackage('Cultural Explorer', 1999)">Select Package</a>
+        </div>
+
+        <!-- Package 2: Featured -->
+        <div class="package-card glass-card featured reveal" style="transition-delay: 0.1s;">
+          <div class="featured-ribbon">Most Requested</div>
+          <div class="package-header">
+            <h3>Classic Immersion</h3>
+            <p class="package-desc">Our flagship tour covering temples, street food tours, and an Onsen stay.</p>
+            <div class="package-price">
+              <span class="price-currency" id="symbol2">$</span><span id="price2">3,499</span><span class="price-period">/person</span>
+            </div>
+          </div>
+          <ul class="package-features">
+            <li><i data-lucide="check-circle-2"></i> 10 Days Elite Escorted Tour</li>
+            <li><i data-lucide="check-circle-2"></i> 5-Star Tokyo & Kyoto Lodging</li>
+            <li><i data-lucide="check-circle-2"></i> First Class Shinkansen Passes</li>
+            <li><i data-lucide="check-circle-2"></i> Private Tea Ceremony session</li>
+            <li><i data-lucide="check-circle-2"></i> 1 Night Luxury Ryokan & Onsen</li>
+          </ul>
+          <a href="#book" class="btn btn-primary btn-gold" onclick="selectPackage('Classic Immersion', 3499)">Select Package</a>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="package-card glass-card reveal" style="transition-delay: 0.2s;">
+          <div class="package-header">
+            <h3>Signature Luxury</h3>
+            <p class="package-desc">Private helipad transport, custom itinerary matching, and imperial Ryokans.</p>
+            <div class="package-price">
+              <span class="price-currency" id="symbol3">$</span><span id="price3">6,999</span><span class="price-period">/person</span>
+            </div>
+          </div>
+          <ul class="package-features">
+            <li><i data-lucide="check-circle-2"></i> 14 Days Bespoke Guided Tour</li>
+            <li><i data-lucide="check-circle-2"></i> Private Villa & Imperial Ryokan</li>
+            <li><i data-lucide="check-circle-2"></i> Dedicated Chauffeur & Translators</li>
+            <li><i data-lucide="check-circle-2"></i> Michelin Dining Reservations</li>
+            <li><i data-lucide="check-circle-2"></i> Helicopter Flyover Mt. Fuji</li>
+          </ul>
+          <a href="#book" class="btn btn-secondary" onclick="selectPackage('Signature Luxury', 6999)">Select Package</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAVEL STORIES -->
+  <section class="section-padding" id="stories">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="jp-subtitle">体験談 // STORIES</span>
+        <h2>Traveler Memories</h2>
+        <p>Read logs and reviews left by our travelers after completing their luxury Japanese expeditions.</p>
+      </div>
+
+      <div class="stories-grid">
+        <!-- Story 1 -->
+        <div class="story-card glass-card reveal">
+          <div class="rating-stars">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          </div>
+          <p class="story-quote">"The cherry blossom tour in Kyoto exceeded all our expectations. Our guide took us to hidden temple gardens that had no other tourists. Waking up in a traditional Ryokan is a memory we will hold forever."</p>
+          <div class="story-user">
+            <div class="story-avatar" style="background: linear-gradient(135deg, var(--accent-sakura), var(--accent-crimson));">
+              <span>EM</span>
+            </div>
+            <div class="story-info">
+              <h4>Emily Miller</h4>
+              <span>Cultural Explorer (Spring '25)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 2 -->
+        <div class="story-card glass-card reveal" style="transition-delay: 0.1s;">
+          <div class="rating-stars">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          </div>
+          <p class="story-quote">"Steaming ramen counters, neon towers in Tokyo, and then absolute silence at Mount Fuji. The transitions were seamless, and the bullet trains are amazingly fast. Highly recommended team!"</p>
+          <div class="story-user">
+            <div class="story-avatar" style="background: linear-gradient(135deg, var(--accent-gold), var(--accent-crimson));">
+              <span>DH</span>
+            </div>
+            <div class="story-info">
+              <h4>David Hudson</h4>
+              <span>Classic Immersion (Autumn '25)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 3 -->
+        <div class="story-card glass-card reveal" style="transition-delay: 0.2s;">
+          <div class="rating-stars">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          </div>
+          <p class="story-quote">"Worth every single dollar. Our private chauffeur, the translator support, and the dinners inside historical structures were masterfully organized. The image zooming and card details on this site reflect their actual quality."</p>
+          <div class="story-user">
+            <div class="story-avatar" style="background: linear-gradient(135deg, #00d2ff, var(--accent-sakura));">
+              <span>KA</span>
+            </div>
+            <div class="story-info">
+              <h4>Katarina Adler</h4>
+              <span>Signature Luxury (Winter '26)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING SECTION & TICKET -->
+  <section class="section-padding" id="book">
+    <div class="container">
+      <div class="booking-grid">
+        <div class="booking-form-wrap reveal">
+          <span class="jp-subtitle">予約 // TOUR INQUIRY</span>
+          <h2>Claim Your Boarding Pass</h2>
+          <p>Estimate your tour packages and create a digital boarding pass ticket to initialize your luxury journey reservation.</p>
+          
+          <form id="bookingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bkName">Full Name</label>
+                <input type="text" id="bkName" required placeholder="Alex Rivera">
+              </div>
+              <div class="form-group">
+                <label for="bkEmail">Email Address</label>
+                <input type="email" id="bkEmail" required placeholder="alex@company.com">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bkPackage">Select Package</label>
+                <select id="bkPackage" required>
+                  <option value="Cultural Explorer" data-price="1999">Cultural Explorer ($1,999)</option>
+                  <option value="Classic Immersion" data-price="3499" selected>Classic Immersion ($3,499)</option>
+                  <option value="Signature Luxury" data-price="6999">Signature Luxury ($6,999)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bkTravelers">Travelers Count</label>
+                <input type="number" id="bkTravelers" min="1" max="10" value="2" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bkDate">Departure Date</label>
+              <input type="date" id="bkDate" required value="2026-04-12">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" id="submitBookingBtn">
+              <span>Generate Ticket & Book</span>
+              <i data-lucide="ticket"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Boarding Pass Mockup -->
+        <div class="ticket-wrapper reveal" style="transition-delay: 0.15s;">
+          <div class="booking-success-overlay" id="bookingSuccess">
+            <div class="ticket-success-icon">
+              <i data-lucide="check"></i>
+            </div>
+            <h3 style="margin-bottom: 0.5rem; font-family: var(--font-display);">Pass Confirmed!</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Thank you for reserving with Sakura Trails. An email containing your structural travel packet has been sent.</p>
+            <button class="btn btn-secondary" style="margin-top: 2rem;" id="resetBookingBtn">Estimate Another Tour</button>
+          </div>
+
+          <div class="boarding-pass" id="boardingPass">
+            <div class="ticket-header">
+              <div class="ticket-brand">
+                <i data-lucide="flower2" style="color: var(--accent-sakura); width: 20px; height: 20px;"></i>
+                <span>Sakura Trails</span>
+              </div>
+              <span class="ticket-class" id="tckClass">Business</span>
+            </div>
+
+            <div class="ticket-body">
+              <div class="ticket-destinations">
+                <div class="ticket-city">
+                  <span class="ticket-city-code">HND</span>
+                  <span class="ticket-city-name">Tokyo Haneda</span>
+                </div>
+                <div class="ticket-arrow-icon">
+                  <i data-lucide="plane" style="width: 18px; height: 18px; transform: rotate(90deg);"></i>
+                  <div class="ticket-arrow-line"></div>
+                </div>
+                <div class="ticket-city" style="text-align: right;">
+                  <span class="ticket-city-code" id="tckDestCode">UKY</span>
+                  <span class="ticket-city-name" id="tckDestName">Kyoto Onsen</span>
+                </div>
+              </div>
+
+              <div class="ticket-row">
+                <div class="ticket-col">
+                  <span class="ticket-label">Passenger</span>
+                  <span class="ticket-val" id="tckPassenger">Alex Rivera</span>
+                </div>
+                <div class="ticket-col">
+                  <span class="ticket-label">Departure</span>
+                  <span class="ticket-val" id="tckDate">April 12, 2026</span>
+                </div>
+                <div class="ticket-col">
+                  <span class="ticket-label">Group Size</span>
+                  <span class="ticket-val" id="tckSize">02 Pax</span>
+                </div>
+              </div>
+
+              <div class="ticket-row">
+                <div class="ticket-col">
+                  <span class="ticket-label">Tour Package</span>
+                  <span class="ticket-val" id="tckPackage">Classic Immersion</span>
+                </div>
+                <div class="ticket-col">
+                  <span class="ticket-label">Seat Assignment</span>
+                  <span class="ticket-val" id="tckSeat">CAR-04A</span>
+                </div>
+                <div class="ticket-col">
+                  <span class="ticket-label">Estimated Price</span>
+                  <span class="ticket-val price" id="tckPrice">$6,998</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ticket-footer">
+              <div class="barcode-wrap">
+                <div class="barcode"></div>
+                <span class="barcode-num">ST-99482-JP-2026</span>
+              </div>
+              <div style="text-align: right; width: 35%;">
+                <span class="ticket-label" style="display:block;">Booking Ref</span>
+                <span class="ticket-val" style="font-family: monospace; font-size: 0.85rem;" id="tckRef">S-4829X</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-icon">
+              <div class="logo-circle"></div>
+              <div class="logo-inner"></div>
+            </div>
+            <span>Sakura Trails</span>
+          </a>
+          <p>Curated boutique expeditions and luxury stays across traditional and modern Japan. Let us build your memories.</p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+            <a href="#" class="social-btn" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="Youtube"><i data-lucide="youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Destinations</h4>
+          <ul>
+            <li><a href="#destinations">Tokyo Metropolis</a></li>
+            <li><a href="#destinations">Kyoto Temples</a></li>
+            <li><a href="#destinations">Osaka Culinary</a></li>
+            <li><a href="#destinations">Hokkaido Peaks</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">Our Vision</a></li>
+            <li><a href="#">Cultural Guides</a></li>
+            <li><a href="#">Ryokan Standards</a></li>
+            <li><a href="#">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Join Newsletter</h4>
+          <p style="font-size: 0.8rem; margin-bottom: 1rem; color: var(--text-secondary);">Receive updates about blossom schedules and seasonal packages.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="explorer@travel.com" required aria-label="Newsletter Email">
+            <button type="submit" class="btn btn-primary" aria-label="Subscribe"><i data-lucide="chevron-right"></i></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sakura Trails Ltd. All travel plans arranged under licensed Japan guides.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Agreement</a>
+          <a href="#">Terms of Travel</a>
+          <a href="#">Japan Tour Operator License #88439</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide Icon Library -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Application Logic Script -->
+  <script src="app.js"></script>
+</body>
+</html>
